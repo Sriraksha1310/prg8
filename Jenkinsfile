@@ -4,7 +4,7 @@ environment {
 REGISTRY = "localhost:5000"
 IMAGE_NAME = "student-demo-app"
 PYTHON = "C:\Users\HP\AppData\Local\Programs\Python\Python314\python.exe"
-DOCKEER = "C:\Program Files\Docker\Docker\resources\bin\docker.exe"
+DOCKER = "C:\Program Files\Docker\Docker\resources\bin\docker.exe"
 }
 stages {
 stage('1. Checkout Code') {

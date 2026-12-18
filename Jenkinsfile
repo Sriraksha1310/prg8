@@ -4,7 +4,7 @@ environment {
 REGISTRY = "localhost:5000"
 IMAGE_NAME = "student-demo-app"
 PYTHON = "C:/Users/HP/AppData/Local/Programs/Python/Python314/python.exe"
-DOCKER = "C:/Program Files/Docker/Docker/resources/bin/docker.exe"
+DOCKER = "C:/ProgramFiles/Docker/Docker/resources/bin/docker.exe"
 }
 stages {
 stage('1. Checkout Code') {
@@ -26,12 +26,11 @@ bat "%DOCKER% build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/
 
 }
 }
-stage('Push Image to Registry') {
-    steps {
-        bat '"C:/Program Files/Docker/Docker/resources/bin/docker.exe" push localhost:5000/student-demo-app:%BUILD_NUMBER%'
-        bat '"C:/Program Files/Docker/Docker/resources/bin/docker.exe" push localhost:5000/student-demo-app:latest'
-    }
-}
+stage('4. Push Image to Registry') {
+steps {
+echo "Pushing versioned and latest tags to local registry..."
+bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
 }
 }
 }

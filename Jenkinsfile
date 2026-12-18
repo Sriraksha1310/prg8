@@ -26,11 +26,12 @@ bat "%DOCKER% build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/
 
 }
 }
-stage('4. Push Image to Registry') {
-steps {
-echo "Pushing versioned and latest tags to local registry..."
-bat "%DOCKER% push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-bat "%DOCKER% push ${REGISTRY}/${IMAGE_NAME}:latest"
+stage('Push Image to Registry') {
+    steps {
+        bat '"C:/Program Files/Docker/Docker/resources/bin/docker.exe" push localhost:5000/student-demo-app:%BUILD_NUMBER%'
+        bat '"C:/Program Files/Docker/Docker/resources/bin/docker.exe" push localhost:5000/student-demo-app:latest'
+    }
+}
 }
 }
 }

@@ -3,8 +3,8 @@ agent any
 environment {
 REGISTRY = "localhost:5000"
 IMAGE_NAME = "student-demo-app"
-  PYTOHN ="C:/Users/HP/AppData/Local/Programs/Python/Python314/python.exe"
-  DOCKER = "C:/Users/HP/Desktop/Docker/docker.exe"
+PYTOHN = "C:/Users/HP/AppData/Local/Programs/Python/Python314/python.exe"
+DOCKER = "C:/Users/HP/Desktop/Docker/docker.exe"
 }
 stages {
 stage('1. Checkout Code') {
@@ -15,22 +15,22 @@ checkout scm
 stage('2. Application Build & Test') {
 steps {
 echo "Verifying Python syntax..."
-bat 'python -m py_compile app.py'
+bat '%PYTHON% -m py_compile app.py'
 }
 }
 stage('3. Build & Tag Docker Image') {
 steps {
 echo "Building image tagged with Build #${env.BUILD_NUMBER} and latest..."
 
-bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+bat "%DOCKER% build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
 
 }
 }
 stage('4. Push Image to Registry') {
 steps {
 echo "Pushing versioned and latest tags to local registry..."
-bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
+bat "%DOCKER% push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+bat "%DOCKER% push ${REGISTRY}/${IMAGE_NAME}:latest"
 }
 }
 }

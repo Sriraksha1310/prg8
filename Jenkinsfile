@@ -3,8 +3,8 @@ agent any
 environment {
 REGISTRY = "localhost:5000"
 IMAGE_NAME = "student-demo-app"
-  PYTOHN = "C:\Users\HP\AppData\Local\Programs\Python\Python314\python.exe"
-  DOCKER = "C:\Users\HP\Desktop\Docker\docker.exe"
+  PYTOHN ="C:/Users/HP/AppData/Local/Programs/Python/Python314/python.exe"
+  DOCKER = "C:/Users/HP/Desktop/Docker/docker.exe"
 }
 stages {
 stage('1. Checkout Code') {
